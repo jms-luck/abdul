@@ -1,0 +1,385 @@
+Build a production-ready web-based 3D robot chatbot with the following specifications:
+
+React frontend
+
+Three.js using React Three Fiber
+
+Azure OpenAI (GPT-4o)
+
+Azure Speech SDK (Realtime STT + TTS with viseme support)
+
+Node.js backend (to protect API keys)
+
+Optional image upload for robot personalization
+
+Streaming responses (low latency)
+
+Smooth robot animation
+
+Secure architecture
+
+Do NOT skip steps. Implement everything in structured phases.
+
+🔹 PHASE 1 — AZURE SETUP REQUIREMENTS
+
+The system must:
+
+Use Azure OpenAI
+
+Model: GPT-4o
+
+Deployment name: robot-gpt
+
+Use environment variables for:
+
+AZURE_OPENAI_KEY
+
+AZURE_OPENAI_ENDPOINT
+
+AZURE_DEPLOYMENT
+
+Use Azure Speech Service
+
+Enable Neural Voice
+
+Enable Viseme events
+
+Region must match OpenAI region
+
+Store keys securely
+
+Never expose keys in frontend code.
+
+🔹 PHASE 2 — PROJECT STRUCTURE
+
+Create this folder structure:
+
+robot-chatbot/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── RobotAvatar.jsx
+│   │   │   ├── ChatUI.jsx
+│   │   │   ├── VoiceController.js
+│   │   │   └── ImageUploader.jsx
+│   │   ├── services/
+│   │   │   ├── chatService.js
+│   │   │   ├── speechService.js
+│   │   ├── assets/
+│   │   │   └── robot.glb
+│   │   └── App.jsx
+│   │
+│   └── package.json
+│
+└── server/
+    ├── server.js
+    ├── package.json
+    └── .env
+
+Do not merge frontend and backend.
+
+🔹 PHASE 3 — 3D ROBOT IMPLEMENTATION
+
+Requirements:
+
+Load a .glb robot model
+
+Use React Three Fiber
+
+Add:
+
+Ambient light
+
+Directional light
+
+Environment preset
+
+Orbit controls
+
+Robot must support:
+
+Idle breathing animation
+
+Eye blinking every 4–6 seconds
+
+Head micro-rotation
+
+Morph target for mouth movement
+
+Emissive LED material
+
+Add smooth animation using:
+
+useFrame()
+
+lerp interpolation (no sudden jumps)
+
+Add speaking state:
+
+When speaking → mouth moves
+
+When thinking → LED pulses yellow
+
+When idle → blue glow
+
+🔹 PHASE 4 — BACKEND (NODE + EXPRESS)
+
+Requirements:
+
+Express server
+
+Enable:
+
+CORS
+
+JSON body parsing
+
+Use official OpenAI SDK configured for Azure
+
+Create endpoint:
+
+POST /chat
+
+Body:
+
+{
+  "message": "user input"
+}
+
+Response:
+
+{
+  "reply": "AI response"
+}
+
+Add:
+
+Error handling
+
+500 status fallback
+
+Console logging
+
+Basic rate limiting
+
+Do NOT stream keys to frontend.
+
+🔹 PHASE 5 — CHAT FLOW
+
+Frontend must:
+
+Capture user input (text or voice)
+
+Send message to backend
+
+Receive response
+
+Immediately trigger:
+
+Thinking LED state
+
+Then speaking animation
+
+Then TTS playback
+
+🔹 PHASE 6 — SPEECH-TO-TEXT (STT)
+
+Requirements:
+
+Use Microsoft Cognitive Services Speech SDK
+
+Ask for microphone permission
+
+Use recognizeOnceAsync()
+
+Handle:
+
+No speech detected
+
+Network failure
+
+Timeout
+
+Disable mic button while processing
+
+🔹 PHASE 7 — TEXT-TO-SPEECH (TTS)
+
+Requirements:
+
+Use Neural voice
+
+Enable visemeReceived event
+
+Capture visemeId
+
+Map visemeId → morphTargetInfluence
+
+Animate mouth using:
+
+Smooth transitions
+
+Reset after speech ends
+
+Audio must:
+
+Play immediately
+
+Sync with animation
+
+Stop cleanly if interrupted
+
+🔹 PHASE 8 — STREAMING MODE (LOW LATENCY)
+
+Upgrade chat system to:
+
+Use streaming completion
+
+Stream tokens as they arrive
+
+Begin TTS before full response completes
+
+Keep animation continuous
+
+Use:
+
+Server-sent events or WebSockets
+
+Do not wait for full GPT response.
+
+🔹 PHASE 9 — IMAGE UPLOAD PERSONALIZATION
+
+If user uploads image:
+
+Extract dominant color
+
+Apply color to:
+
+Robot emissive material
+
+LED glow
+
+If no image:
+
+Use default blue theme
+
+Optional advanced:
+
+Apply image to robot chest display
+
+Handle:
+
+Invalid image
+
+Large file
+
+Non-image upload
+
+🔹 PHASE 10 — UI DETAILS
+
+Chat UI must include:
+
+Mic button
+
+Send button
+
+Loading animation
+
+Message history
+
+Clear chat button
+
+Disable buttons during processing
+
+Add:
+
+Smooth transitions
+
+Minimal futuristic design
+
+Dark theme
+
+🔹 PHASE 11 — ANIMATION DETAILS (IMPORTANT)
+
+Robot must:
+
+Blink every 4–6 seconds (random interval)
+
+Slight head tilt while listening
+
+LED pulse while thinking
+
+Mouth amplitude based on viseme intensity
+
+Return to idle state after speaking
+
+No rigid robotic motion.
+All transitions must be smooth.
+
+🔹 PHASE 12 — ERROR HANDLING
+
+Implement:
+
+API failure fallback
+
+Speech recognition failure message
+
+Graceful UI error
+
+Backend retry mechanism
+
+🔹 PHASE 13 — SECURITY
+
+Store all keys in .env
+
+Never push .env to GitHub
+
+Enable HTTPS in production
+
+Add basic rate limiting
+
+Restrict CORS to frontend domain
+
+🔹 PHASE 14 — DEPLOYMENT
+
+Frontend:
+
+Deploy to Vercel or Azure Static Web Apps
+
+Backend:
+
+Deploy to Azure App Service
+
+Ensure:
+
+Environment variables configured
+
+Production build optimized
+
+HTTPS enabled
+
+🔹 FINAL OUTPUT REQUIREMENTS
+
+The system must:
+
+Load 3D robot
+
+Accept voice input
+
+Respond with GPT
+
+Speak using neural voice
+
+Animate mouth in sync
+
+Personalize robot color from uploaded image
+
+Stream responses in real time
+
+Handle errors cleanly
+
+Be production secure
+
+Do not skip steps.
+Explain code clearly.
+Comment important sections.
